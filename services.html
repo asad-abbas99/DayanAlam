@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Dayan Alam's professional data science services, specializing in machine learning, data pipelines, and analytics.">
+    <title>Services - Dayan Alam</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f8fafc;
+            color: #1a1a1a;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #e2e8f0;
+            z-index: 1000;
+            padding: 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a1a1a;
+            letter-spacing: -1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .logo::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #7c3aed, #3b82f6);
+            transition: width 0.4s ease;
+        }
+
+        .logo:hover::after {
+            width: 100%;
+        }
+
+        .logo:hover {
+            color: #7c3aed;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            color: #1a1a1a;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #7c3aed;
+            background: rgba(124, 58, 237, 0.1);
+        }
+
+        /* Page Header */
+        .page-header {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: linear-gradient(135deg, rgba(17, 24, 39, 0.85) 0%, rgba(31, 41, 55, 0.85) 100%), 
+                        url('https://images.unsplash.com/photo-1551288049-b1f3a0c3f8e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            margin: 0 -2rem 3rem;
+            padding: 5rem 1.5rem 3rem;
+        }
+
+        .page-header-content {
+            max-width: 700px;
+            position: relative;
+            z-index: 2;
+            padding: 1.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -1.5px;
+            color: #ffffff;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .page-header .subtitle {
+            font-size: 1.3rem;
+            color: #7c3aed;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .page-header p {
+            font-size: 0.95rem;
+            color: #d1d5db;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            padding: 0 2rem 3rem;
+        }
+
+        .service-card {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(124, 58, 237, 0.2);
+        }
+
+        .service-card.featured-service {
+            border: 2px solid #7c3aed;
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            color: #ffffff;
+            padding: 0.4rem 1.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            box-shadow: 0 3px 10px rgba(124, 58, 237, 0.3);
+        }
+
+        .service-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-right: 1rem;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(124, 58, 237, 0.1);
+            border-radius: 12px;
+            border: 1px solid rgba(124, 58, 237, 0.2);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            color: #1a1a1a;
+        }
+
+        .service-card p {
+            color: #475569;
+            line-height: 1.6;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-features {
+            list-style: none;
+            margin-bottom: 1rem;
+        }
+
+        .service-features li {
+            color: #475569;
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.85rem;
+        }
+
+        .service-features li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #7c3aed;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .service-price {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 1rem;
+        }
+
+        .price-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #7c3aed;
+            margin-right: 0.5rem;
+        }
+
+        .price-period {
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 1.8rem;
+            background: linear-gradient(135deg, #7c3aed, #3b82f6);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(124, 58, 237, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #374151 100%);
+            color: #ffffff;
+            margin: 3rem -2rem 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -0.8px;
+        }
+
+        .cta-section p {
+            font-size: 1rem;
+            color: #d1d5db;
+            max-width: 500px;
+            margin: 0 auto 1.5rem;
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+            color: #ffffff;
+            padding: 3rem 2rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #ffffff;
+        }
+
+        .footer-section p {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #7c3aed;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .social-link {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: #7c3aed;
+            transform: translateY(-2px);
+        }
+
+        .contact-info {
+            color: #cbd5e1;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .contact-info strong {
+            color: #ffffff;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 1rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #94a3b8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 0.8rem;
+                padding: 0.8rem 1.5rem;
+            }
+
+            .nav-links {
+                gap: 0.8rem;
+            }
+
+            .page-header {
+                min-height: 40vh;
+                padding: 4rem 1rem 2rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+                letter-spacing: -1px;
+            }
+
+            .page-header .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .page-header p {
+                font-size: 0.9rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+                padding: 0 1rem 2rem;
+            }
+
+            .service-card {
+                padding: 1.5rem;
+            }
+
+            .service-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 2rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .footer {
+                padding: 2.5rem 1rem 1.5rem;
+            }
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.5s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Dayan Alam</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Page Header -->
+        <section class="page-header">
+            <div class="page-header-content">
+                <h1>My Services</h1>
+                <p class="subtitle">Data-Driven Solutions</p>
+                <p>Unlock the power of your data with expert machine learning, data pipelines, and analytics services tailored to drive business impact.</p>
+            </div>
+        </section>
+
+        <!-- Services Grid -->
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-header">
+                    <div class="service-icon">🤖</div>
+                    <div>
+                        <h3>Machine Learning</h3>
+                        <div class="service-price">
+                            <span class="price-amount">$100</span>
+                            <span class="price-period">per hour</span>
+                        </div>
+                    </div>
+                </div>
+                <p>Develop custom machine learning models to predict trends, optimize processes, and enhance decision-making.</p>
+                <ul class="service-features">
+                    <li>Predictive modeling</li>
+                    <li>Deep learning solutions</li>
+                    <li>Model optimization</li>
+                    <li>Deployment and integration</li>
+                </ul>
+                <a href="contact.html" class="cta-button">Get Started</a>
+            </div>
+
+            <div class="service-card featured-service fade-in">
+                <div class="featured-badge">Most Popular</div>
+                <div class="service-header">
+                    <div class="service-icon">📡</div>
+                    <div>
+                        <h3>Data Pipelines</h3>
+                        <div class="service-price">
+                            <span class="price-amount">$80</span>
+                            <span class="price-period">per hour</span>
+                        </div>
+                    </div>
+                </div>
+                <p>Build scalable, real-time data pipelines to process and analyze large datasets efficiently.</p>
+                <ul class="service-features">
+                    <li>ETL pipeline development</li>
+                    <li>Real-time data processing</li>
+                    <li>Cloud integration (AWS, GCP)</li>
+                    <li>Data quality assurance</li>
+                </ul>
+                <a href="contact.html" class="cta-button">Get Started</a>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-header">
+                    <div class="service-icon">📊</div>
+                    <div>
+                        <h3>Analytics</h3>
+                        <div class="service-price">
+                            <span class="price-amount">$60</span>
+                            <span class="price-period">per hour</span>
+                        </div>
+                    </div>
+                </div>
+                <p>Create insightful dashboards and reports to uncover actionable business intelligence from your data.</p>
+                <ul class="service-features">
+                    <li>Interactive dashboards</li>
+                    <li>Data visualization</li>
+                    <li>Statistical analysis</li>
+                    <li>Business intelligence reports</li>
+                </ul>
+                <a href="contact.html" class="cta-button">Get Started</a>
+            </div>
+        </div>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>Ready to Transform Your Data?</h2>
+            <p>Contact me for a free consultation to build data solutions that drive your business forward.</p>
+            <a href="contact.html" class="cta-button">Get Free Consultation</a>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Dayan Alam</h3>
+                <p>Data scientist specializing in machine learning, data pipelines, and analytics for impactful business solutions.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="LinkedIn" aria-label="LinkedIn profile">in</a>
+                    <a href="#" class="social-link" title="GitHub" aria-label="GitHub profile">🐙</a>
+                    <a href="#" class="social-link" title="Twitter" aria-label="Twitter profile">🐦</a>
+                    <a href="#" class="social-link" title="Kaggle" aria-label="Kaggle profile">📊</a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Services</h3>
+                <ul class="footer-links">
+                    <li><a href="services.html">Machine Learning</a></li>
+                    <li><a href="services.html">Data Pipelines</a></li>
+                    <li><a href="services.html">Analytics</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="portfolio.html">Portfolio</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Info</h3>
+                <div class="contact-info">
+                    <p><strong>Email:</strong><br>contact@dayanalam.com</p>
+                </div>
+                <div class="contact-info">
+                    <p><strong>Phone:</strong><br>+92 XXX XXXXXXX</p>
+                </div>
+                <div class="contact-info">
+                    <p><strong>Location:</strong><br>Pakistan</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Dayan Alam. All rights reserved. | Data Scientist</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const handleScroll = () => {
+                const elements = document.querySelectorAll('.fade-in');
+                elements.forEach(el => {
+                    const rect = el.getBoundingClientRect();
+                    if (rect.top < window.innerHeight - 80) {
+                        el.classList.add('visible');
+                    }
+                });
+            };
+
+            window.addEventListener('scroll', handleScroll);
+            handleScroll();
+
+            // Stagger animation for service cards
+            const serviceCards = document.querySelectorAll('.service-card');
+            serviceCards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+
+            // Accessibility: Keyboard navigation for CTA buttons
+            document.querySelectorAll('.cta-button').forEach(btn => {
+                btn.addEventListener('keydown', e => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        btn.click();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
